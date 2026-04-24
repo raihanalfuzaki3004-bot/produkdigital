@@ -1,0 +1,39 @@
+import React from 'react';
+import { products } from './products';
+
+const App = () => {
+  const beliViaWA = (product) => {
+    const pesan = `Halo, saya ingin membeli ${product.name} seharga Rp${product.price.toLocaleString('id-ID')}. Bagaimana cara pembayarannya?`;
+    const linkWA = `https://wa.me/628123456789?text=${encodeURIComponent(pesan)}`;
+    window.open(linkWA, '_blank');
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-8">
+      <header className="mb-10 text-center">
+        <h1 className="text-4xl font-bold text-blue-600">DigitalStore</h1>
+        <p className="text-gray-600">Produk digital instan, kualitas premium.</p>
+      </header>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {products.map((product) => (
+          <div key={product.id} className="bg-white rounded-lg shadow-md overflow-hidden">
+            <img src={product.image} alt={product.name} className="w-full h-48 object-cover" />
+            <div className="p-4">
+              <h2 className="text-xl font-semibold">{product.name}</h2>
+              <p className="text-blue-500 font-bold mt-2">Rp {product.price.toLocaleString('id-ID')}</p>
+              <button 
+                onClick={() => beliViaWA(product)}
+                className="mt-4 w-full bg-green-500 text-white py-2 rounded-md hover:bg-green-600 transition"
+              >
+                Beli via WhatsApp
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default App;
